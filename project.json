@@ -1,0 +1,26 @@
+{
+  "overview": "Aru's personalized fitness and nutrition app — fully private, cat meme-heavy, deployed on the Internet Computer. Tracks workouts, nutrition, weight, sleep, water, period, progress photos, journal, and now custom workout plan building.",
+  "features": [
+    "Custom workout plan builder with multi-day programs",
+    "Exercise library with 50+ exercises and YouTube guides",
+    "Daily workout logging and tracking",
+    "Nutrition tracking with AI food photo scanning",
+    "Period tracker with cycle predictions and symptom logging",
+    "Sleep and activity logging",
+    "Progress photo gallery with side-by-side comparison",
+    "Cat-themed achievements and daily motivational quotes",
+    "Water intake and hydration reminders",
+    "Baby pink and light violet playful cat meme aesthetic"
+  ],
+  "category": "health-fitness",
+  "tags": [
+    "fitness",
+    "nutrition",
+    "workout",
+    "personal",
+    "cat-meme",
+    "internet-computer",
+    "private"
+  ],
+  "last_updated": "2026-04-08T00:26:14.536Z"
+}

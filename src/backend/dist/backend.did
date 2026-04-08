@@ -1,0 +1,545 @@
+type WorkoutPlanUpdate = 
+ record {
+   days: opt vec WorkoutPlanDayInput;
+   description: opt text;
+   name: opt text;
+ };
+type WorkoutPlanInput = 
+ record {
+   days: vec WorkoutPlanDayInput;
+   description: opt text;
+   name: text;
+ };
+type WorkoutPlanExerciseInput = 
+ record {
+   durationMinutes: opt nat;
+   exerciseId: text;
+   exerciseName: text;
+   notes: opt text;
+   reps: text;
+   sets: nat;
+ };
+type WorkoutPlanExercise = 
+ record {
+   durationMinutes: opt nat;
+   exerciseId: text;
+   exerciseName: text;
+   notes: opt text;
+   reps: text;
+   sets: nat;
+ };
+type WorkoutPlanDayInput = 
+ record {
+   exercises: vec WorkoutPlanExerciseInput;
+   weekday: text;
+ };
+type WorkoutPlanDay = 
+ record {
+   exercises: vec WorkoutPlanExercise;
+   weekday: text;
+ };
+type WorkoutPlan = 
+ record {
+   createdAt: Timestamp;
+   days: vec WorkoutPlanDay;
+   description: opt text;
+   id: text;
+   isActive: bool;
+   name: text;
+   updatedAt: Timestamp;
+ };
+type WorkoutEntryUpdate = 
+ record {
+   exerciseName: text;
+   notes: text;
+   repsDone: nat;
+   setsDone: nat;
+   workoutDay: text;
+ };
+type WorkoutEntryInput = 
+ record {
+   date: DateStr;
+   exerciseName: text;
+   notes: text;
+   repsDone: nat;
+   setsDone: nat;
+   workoutDay: text;
+ };
+type WorkoutEntry = 
+ record {
+   createdAt: Timestamp;
+   date: DateStr;
+   exerciseName: text;
+   id: nat;
+   notes: text;
+   repsDone: nat;
+   setsDone: nat;
+   userId: UserId;
+   workoutDay: text;
+ };
+type WeightUnit = 
+ variant {
+   kg;
+   lbs;
+ };
+type WeightEntryUpdate = 
+ record {
+   notes: text;
+   weight: float64;
+ };
+type WeightEntryInput = 
+ record {
+   date: DateStr;
+   notes: text;
+   weight: float64;
+ };
+type WeightEntry = 
+ record {
+   createdAt: Timestamp;
+   date: DateStr;
+   id: nat;
+   notes: text;
+   userId: UserId;
+   weight: float64;
+ };
+type WaterEntryInput = 
+ record {
+   date: DateStr;
+   glasses: nat;
+ };
+type WaterEntry = 
+ record {
+   date: DateStr;
+   glasses: nat;
+   id: nat;
+   loggedAt: Timestamp;
+   userId: UserId;
+ };
+type UserId = principal;
+type UpdatePhotoEntryInput = 
+ record {
+   note: opt text;
+   weightAtTime: opt float64;
+ };
+type UpdatePeriodEntryInput = 
+ record {
+   crampsLevel: opt nat;
+   durationDays: opt nat;
+   flowNotes: opt text;
+   intensity: opt PeriodIntensity;
+   mood: opt PeriodMood;
+   notes: opt text;
+   startDate: opt DateStr;
+ };
+type UpdateMachineWeightEntryInput = 
+ record {
+   date: opt DateStr;
+   machineName: opt text;
+   notes: opt text;
+   reps: opt nat;
+   sets: opt nat;
+   weightKg: opt float64;
+ };
+type Timestamp = int;
+type SleepEntryUpdate = 
+ record {
+   energyLevel: opt nat;
+   hoursSlept: opt float64;
+ };
+type SleepEntryInput = 
+ record {
+   date: DateStr;
+   energyLevel: opt nat;
+   hoursSlept: float64;
+ };
+type SleepEntry = 
+ record {
+   createdAt: Timestamp;
+   date: DateStr;
+   energyLevel: opt nat;
+   hoursSlept: float64;
+   id: nat;
+   userId: UserId;
+ };
+type ProfileInput = 
+ record {
+   calorieTarget: nat;
+   carbsGoal: opt nat;
+   fatGoal: opt nat;
+   goalWeight: float64;
+   name: text;
+   proteinTarget: opt nat;
+   waterGoal: opt nat;
+   weightUnit: WeightUnit;
+ };
+type Profile = 
+ record {
+   calorieTarget: nat;
+   carbsGoal: opt nat;
+   createdAt: Timestamp;
+   fatGoal: opt nat;
+   goalWeight: float64;
+   name: text;
+   proteinTarget: opt nat;
+   updatedAt: Timestamp;
+   userId: UserId;
+   waterGoal: opt nat;
+   weightUnit: WeightUnit;
+ };
+type PhotoEntryInput = 
+ record {
+   date: DateStr;
+   note: opt text;
+   photoUrl: text;
+   weightAtTime: opt float64;
+ };
+type PhotoEntry = 
+ record {
+   createdAt: Timestamp;
+   date: DateStr;
+   id: nat;
+   note: opt text;
+   photoUrl: text;
+   userId: UserId;
+   weightAtTime: opt float64;
+ };
+type PeriodMood = 
+ variant {
+   Anxious;
+   Calm;
+   Happy;
+   Irritable;
+   Sad;
+   Tired;
+ };
+type PeriodIntensity = 
+ variant {
+   heavy;
+   light;
+   medium;
+ };
+type PeriodEntryInput = 
+ record {
+   crampsLevel: opt nat;
+   durationDays: nat;
+   flowNotes: opt text;
+   intensity: PeriodIntensity;
+   mood: opt PeriodMood;
+   notes: text;
+   startDate: DateStr;
+ };
+type PeriodEntry = 
+ record {
+   crampsLevel: opt nat;
+   createdAt: Timestamp;
+   durationDays: nat;
+   flowNotes: opt text;
+   id: nat;
+   intensity: PeriodIntensity;
+   mood: opt PeriodMood;
+   notes: text;
+   startDate: DateStr;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type NutritionChecklistInput = 
+ record {
+   calorieMet: bool;
+   date: DateStr;
+   fiberMet: bool;
+   proteinMet: bool;
+   waterMet: bool;
+ };
+type NutritionChecklist = 
+ record {
+   calorieMet: bool;
+   createdAt: Timestamp;
+   date: DateStr;
+   fiberMet: bool;
+   id: nat;
+   proteinMet: bool;
+   updatedAt: Timestamp;
+   userId: UserId;
+   waterMet: bool;
+ };
+type MealTime = 
+ variant {
+   breakfast;
+   dinner;
+   lunch;
+   snack;
+ };
+type MealSlot = 
+ variant {
+   breakfast;
+   dinner;
+   lunch;
+   snack;
+ };
+type MealPlanUpdate = 
+ record {
+   name: opt text;
+   slots: opt vec MealPlanSlot;
+ };
+type MealPlanSlot = 
+ record {
+   DateStr;
+   MealSlot;
+   text;
+   nat;
+   nat;
+   nat;
+   nat;
+ };
+type MealPlanInput = 
+ record {
+   name: text;
+   slots: vec MealPlanSlot;
+   weekStartDate: DateStr;
+ };
+type MealPlanEntry = 
+ record {
+   createdAt: Timestamp;
+   id: nat;
+   name: text;
+   slots: vec MealPlanSlot;
+   totalCarbsG: nat;
+   totalFatG: nat;
+   totalKcal: nat;
+   totalProteinG: nat;
+   userId: UserId;
+   weekStartDate: DateStr;
+ };
+type MachineWeightEntryInput = 
+ record {
+   date: DateStr;
+   machineName: text;
+   notes: text;
+   reps: nat;
+   sets: nat;
+   weightKg: float64;
+ };
+type MachineWeightEntry = 
+ record {
+   createdAt: Timestamp;
+   date: DateStr;
+   id: nat;
+   machineName: text;
+   notes: text;
+   reps: nat;
+   sets: nat;
+   userId: UserId;
+   weightKg: float64;
+ };
+type JournalEntryInput = 
+ record {
+   content: text;
+   date: DateStr;
+ };
+type JournalEntry = 
+ record {
+   content: text;
+   createdAt: Timestamp;
+   date: DateStr;
+   id: nat;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type FoodEntryUpdate = 
+ record {
+   calories: nat;
+   carbsG: float64;
+   fatG: float64;
+   mealName: text;
+   mealTime: MealTime;
+   photoUrl: opt text;
+   proteinG: float64;
+ };
+type FoodEntryInput = 
+ record {
+   calories: nat;
+   carbsG: float64;
+   date: DateStr;
+   fatG: float64;
+   mealName: text;
+   mealTime: MealTime;
+   photoUrl: opt text;
+   proteinG: float64;
+ };
+type FoodEntry = 
+ record {
+   calories: nat;
+   carbsG: float64;
+   createdAt: Timestamp;
+   date: DateStr;
+   fatG: float64;
+   id: nat;
+   mealName: text;
+   mealTime: MealTime;
+   photoUrl: opt text;
+   proteinG: float64;
+   userId: UserId;
+ };
+type FoodAnalysis = 
+ record {
+   calories: nat;
+   carbsG: float64;
+   confidence: text;
+   fatG: float64;
+   foodName: text;
+   proteinG: float64;
+ };
+type DateStr = text;
+type ActivityType = 
+ variant {
+   cycling;
+   other;
+   running;
+   swimming;
+   walking;
+   yoga;
+ };
+type ActivityEntryUpdate = 
+ record {
+   activityType: opt ActivityType;
+   durationMins: opt nat;
+   notes: opt text;
+   steps: opt nat;
+ };
+type ActivityEntryInput = 
+ record {
+   activityType: ActivityType;
+   date: DateStr;
+   durationMins: opt nat;
+   notes: opt text;
+   steps: opt nat;
+ };
+type ActivityEntry = 
+ record {
+   activityType: ActivityType;
+   createdAt: Timestamp;
+   date: DateStr;
+   durationMins: opt nat;
+   id: nat;
+   notes: opt text;
+   steps: opt nat;
+   userId: UserId;
+ };
+type AchievementId = 
+ variant {
+   firstMeal;
+   firstPeriodLog;
+   firstPhoto;
+   firstSleep;
+   firstSteps;
+   firstWorkout;
+   mealPlan1;
+   photos5;
+   sleep8hrs;
+   steps10k;
+   streak30;
+   streak60;
+   streak7;
+   water50Glasses;
+   weeklyGoalMet;
+ };
+type AchievementEntry = 
+ record {
+   dateStr: DateStr;
+   earnedAt: Timestamp;
+   id: AchievementId;
+   userId: UserId;
+ };
+service : {
+  addActivityEntry: (input: ActivityEntryInput) -> (ActivityEntry);
+  addFoodEntry: (input: FoodEntryInput) -> (FoodEntry);
+  addMachineWeightEntry: (input: MachineWeightEntryInput) -> (nat);
+  addPeriodEntry: (input: PeriodEntryInput) -> (nat);
+  addPhotoEntry: (input: PhotoEntryInput) -> (PhotoEntry);
+  addSleepEntry: (input: SleepEntryInput) -> (SleepEntry);
+  addWaterEntry: (input: WaterEntryInput) -> (nat);
+  addWeightEntry: (input: WeightEntryInput) -> (WeightEntry);
+  addWorkoutEntry: (input: WorkoutEntryInput) -> (WorkoutEntry);
+  analyzeFoodPhoto: (photoBase64: text, mediaType: text) -> (FoodAnalysis);
+  awardAchievement: (id: AchievementId, dateStr: DateStr) ->
+   (opt AchievementEntry);
+  createMealPlan: (input: MealPlanInput) -> (MealPlanEntry);
+  createWorkoutPlan: (input: WorkoutPlanInput) -> (WorkoutPlan);
+  deleteActivityEntry: (id: nat) -> (bool);
+  deleteFoodEntry: (id: nat) -> (bool);
+  deleteJournalEntry: (date: DateStr) -> (bool);
+  deleteMachineWeightEntry: (id: nat) -> (bool);
+  deleteMealPlan: (id: nat) -> (bool);
+  deleteNutritionChecklist: (date: DateStr) -> (bool);
+  deletePeriodEntry: (id: nat) -> (bool);
+  deletePhotoEntry: (id: nat) -> (bool);
+  deleteProfile: () -> ();
+  deleteSleepEntry: (id: nat) -> (bool);
+  deleteWaterEntry: (id: nat) -> (bool);
+  deleteWeightEntry: (id: nat) -> (bool);
+  deleteWorkoutEntry: (id: nat) -> (bool);
+  deleteWorkoutPlan: (planId: text) -> (bool);
+  getAchievement: (id: AchievementId) -> (opt AchievementEntry) query;
+  getActiveWorkoutPlan: () -> (opt WorkoutPlan) query;
+  getActivityEntriesByDate: (date: DateStr) -> (vec ActivityEntry) query;
+  getActivityEntry: (id: nat) -> (opt ActivityEntry) query;
+  getFoodEntriesByDate: (date: DateStr) -> (vec FoodEntry) query;
+  getFoodEntry: (id: nat) -> (opt FoodEntry) query;
+  getJournalEntryByDate: (date: DateStr) -> (opt JournalEntry) query;
+  getLast30DaysSleep: () -> (vec SleepEntry) query;
+  getMachineWeightEntriesByMachine: (machineName: text) ->
+   (vec MachineWeightEntry) query;
+  getMachineWeightEntry: (id: nat) -> (opt MachineWeightEntry) query;
+  getMealPlan: (id: nat) -> (opt MealPlanEntry) query;
+  getNutritionChecklist: (date: DateStr) -> (opt NutritionChecklist) query;
+  getPeriodEntry: (id: nat) -> (opt PeriodEntry) query;
+  getPhotoEntry: (id: nat) -> (opt PhotoEntry) query;
+  getProfile: () -> (opt Profile) query;
+  getSleepEntry: (id: nat) -> (opt SleepEntry) query;
+  getSleepEntryByDate: (date: DateStr) -> (opt SleepEntry) query;
+  getStreak: (today: DateStr) -> (nat) query;
+  getTotalSteps: (fromDate: DateStr, toDate: DateStr) -> (nat) query;
+  getWaterEntryByDate: (date: DateStr) -> (opt WaterEntry) query;
+  getWeightEntry: (id: nat) -> (opt WeightEntry) query;
+  getWeightLast30Days: () -> (vec WeightEntry) query;
+  getWorkoutEntriesByDate: (date: DateStr) -> (vec WorkoutEntry) query;
+  getWorkoutEntry: (id: nat) -> (opt WorkoutEntry) query;
+  getWorkoutPlan: (planId: text) -> (opt WorkoutPlan) query;
+  hasAchievement: (id: AchievementId) -> (bool) query;
+  listAchievements: () -> (vec AchievementEntry) query;
+  listActivityEntries: () -> (vec ActivityEntry) query;
+  listFoodEntries: () -> (vec FoodEntry) query;
+  listJournalEntries: () -> (vec JournalEntry) query;
+  listMachineWeightEntries: () -> (vec MachineWeightEntry) query;
+  listMealPlans: () -> (vec MealPlanEntry) query;
+  listNutritionChecklists: () -> (vec NutritionChecklist) query;
+  listPeriodEntries: () -> (vec PeriodEntry) query;
+  listPhotoEntries: () -> (vec PhotoEntry) query;
+  listSleepEntries: () -> (vec SleepEntry) query;
+  listWaterEntries: () -> (vec WaterEntry) query;
+  listWeightEntries: () -> (vec WeightEntry) query;
+  listWorkoutEntries: () -> (vec WorkoutEntry) query;
+  listWorkoutPlans: () -> (vec WorkoutPlan) query;
+  setActiveWorkoutPlan: (planId: text) -> (bool);
+  setClaudeApiKey: (apiKey: text) -> ();
+  updateActivityEntry: (id: nat, update: ActivityEntryUpdate) ->
+   (opt ActivityEntry);
+  updateFoodEntry: (id: nat, input: FoodEntryUpdate) -> (opt FoodEntry);
+  updateMachineWeightEntry: (id: nat, input:
+   UpdateMachineWeightEntryInput) -> (bool);
+  updateMealPlan: (id: nat, update: MealPlanUpdate) -> (opt MealPlanEntry);
+  updatePeriodEntry: (id: nat, input: UpdatePeriodEntryInput) -> (bool);
+  updatePhotoEntry: (id: nat, update: UpdatePhotoEntryInput) ->
+   (opt PhotoEntry);
+  updateSleepEntry: (id: nat, update: SleepEntryUpdate) -> (opt SleepEntry);
+  updateWaterEntry: (id: nat, glasses: nat) -> (bool);
+  updateWeightEntry: (id: nat, input: WeightEntryUpdate) -> (opt WeightEntry);
+  updateWorkoutEntry: (id: nat, input: WorkoutEntryUpdate) ->
+   (opt WorkoutEntry);
+  updateWorkoutPlan: (planId: text, update: WorkoutPlanUpdate) ->
+   (opt WorkoutPlan);
+  upsertJournalEntry: (input: JournalEntryInput) -> (nat);
+  upsertNutritionChecklist: (input: NutritionChecklistInput) ->
+   (NutritionChecklist);
+  upsertProfile: (input: ProfileInput) -> (Profile);
+}

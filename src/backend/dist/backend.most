@@ -1,0 +1,363 @@
+// Version: 1.0.0
+type AchievementEntry__534592415 =
+  {
+    dateStr : DateStr__328324513;
+    earnedAt : Timestamp__301639476;
+    id : AchievementId__4937154;
+    userId : UserId__158757552
+  };
+type AchievementId__4937154 =
+  {
+    #firstMeal;
+    #firstPeriodLog;
+    #firstPhoto;
+    #firstSleep;
+    #firstSteps;
+    #firstWorkout;
+    #mealPlan1;
+    #photos5;
+    #sleep8hrs;
+    #steps10k;
+    #streak30;
+    #streak60;
+    #streak7;
+    #water50Glasses;
+    #weeklyGoalMet
+  };
+type ActivityEntry__497453047 =
+  {
+    activityType : ActivityType__291397608;
+    createdAt : Timestamp__301639476;
+    date : DateStr__328324513;
+    durationMins : ?Nat;
+    id : Nat;
+    notes : ?Text;
+    steps : ?Nat;
+    userId : UserId__158757552
+  };
+type ActivityType__291397608 =
+  {#cycling; #other; #running; #swimming; #walking; #yoga};
+type Data__159895909<T> = {var count : Nat__490723111; elements : [var ?T]};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DateStr__328324513 = Text;
+type FoodEntry__987249234 =
+  {
+    calories : Nat;
+    carbsG : Float;
+    createdAt : Timestamp__301639476;
+    date : DateStr__328324513;
+    fatG : Float;
+    id : Nat;
+    mealName : Text;
+    mealTime : MealTime__130596896;
+    photoUrl : ?Text;
+    proteinG : Float;
+    userId : UserId__158757552
+  };
+type Internal__667636161<T> =
+  {children : [var ?Node__92254746<T>]; data : Data__159895909<T>};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type JournalEntry__526826330 =
+  {
+    content : Text;
+    createdAt : Timestamp__301639476;
+    date : DateStr__328324513;
+    id : Nat;
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type Leaf__520550824<T> = {data : Data__159895909<T>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type MachineWeightEntry__152352330 =
+  {
+    createdAt : Timestamp__301639476;
+    date : DateStr__328324513;
+    id : Nat;
+    machineName : Text;
+    notes : Text;
+    reps : Nat;
+    sets : Nat;
+    userId : UserId__158757552;
+    weightKg : Float
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MealPlanEntry__122165039 =
+  {
+    createdAt : Timestamp__301639476;
+    id : Nat;
+    name : Text;
+    slots : [MealPlanSlot__947693022];
+    totalCarbsG : Nat;
+    totalFatG : Nat;
+    totalKcal : Nat;
+    totalProteinG : Nat;
+    userId : UserId__158757552;
+    weekStartDate : DateStr__328324513
+  };
+type MealPlanSlot__947693022 =
+  (DateStr__328324513, MealSlot__463841394, Text, Nat, Nat, Nat, Nat);
+type MealSlot__463841394 = {#breakfast; #dinner; #lunch; #snack};
+type MealTime__130596896 = {#breakfast; #dinner; #lunch; #snack};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Node__92254746<T> =
+  {#internal : Internal__667636161<T>; #leaf : Leaf__520550824<T>};
+type NutritionChecklist__459901640 =
+  {
+    calorieMet : Bool;
+    createdAt : Timestamp__301639476;
+    date : DateStr__328324513;
+    fiberMet : Bool;
+    id : Nat;
+    proteinMet : Bool;
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552;
+    waterMet : Bool
+  };
+type PeriodEntry__648287831 =
+  {
+    crampsLevel : ?Nat;
+    createdAt : Timestamp__301639476;
+    durationDays : Nat;
+    flowNotes : ?Text;
+    id : Nat;
+    intensity : PeriodIntensity__355202219;
+    mood : ?PeriodMood__51384026;
+    notes : Text;
+    startDate : DateStr__328324513;
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type PeriodIntensity__355202219 = {#heavy; #light; #medium};
+type PeriodMood__51384026 =
+  {#Anxious; #Calm; #Happy; #Irritable; #Sad; #Tired};
+type PhotoEntry__975283055 =
+  {
+    createdAt : Timestamp__301639476;
+    date : DateStr__328324513;
+    id : Nat;
+    note : ?Text;
+    photoUrl : Text;
+    userId : UserId__158757552;
+    weightAtTime : ?Float
+  };
+type Profile__901378260 =
+  {
+    calorieTarget : Nat;
+    carbsGoal : ?Nat;
+    createdAt : Timestamp__301639476;
+    fatGoal : ?Nat;
+    goalWeight : Float;
+    name : Text;
+    proteinTarget : ?Nat;
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552;
+    waterGoal : ?Nat;
+    weightUnit : WeightUnit__333288764
+  };
+type Set__532252804<T> = Set__710576254<T>;
+type Set__710576254<T> =
+  {var root : Node__92254746<T>; var size : Nat__490723111};
+type SleepEntry__454993585 =
+  {
+    createdAt : Timestamp__301639476;
+    date : DateStr__328324513;
+    energyLevel : ?Nat;
+    hoursSlept : Float;
+    id : Nat;
+    userId : UserId__158757552
+  };
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type WaterEntry__1022543157 =
+  {
+    date : DateStr__328324513;
+    glasses : Nat;
+    id : Nat;
+    loggedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type WeightEntry__250803913 =
+  {
+    createdAt : Timestamp__301639476;
+    date : DateStr__328324513;
+    id : Nat;
+    notes : Text;
+    userId : UserId__158757552;
+    weight : Float
+  };
+type WeightUnit__160093387 = {#kg; #lbs};
+type WeightUnit__333288764 = WeightUnit__160093387;
+type WorkoutEntry__954223968 =
+  {
+    createdAt : Timestamp__301639476;
+    date : DateStr__328324513;
+    exerciseName : Text;
+    id : Nat;
+    notes : Text;
+    repsDone : Nat;
+    setsDone : Nat;
+    userId : UserId__158757552;
+    workoutDay : Text
+  };
+type WorkoutPlanDay__699603346 =
+  {exercises : [WorkoutPlanExercise__957595001]; weekday : Text};
+type WorkoutPlanExercise__957595001 =
+  {
+    durationMinutes : ?Nat;
+    exerciseId : Text;
+    exerciseName : Text;
+    notes : ?Text;
+    reps : Text;
+    sets : Nat
+  };
+type WorkoutPlan__942692374 =
+  {
+    createdAt : Timestamp__301639476;
+    days : [WorkoutPlanDay__699603346];
+    description : ?Text;
+    id : Text;
+    isActive : Bool;
+    name : Text;
+    updatedAt : Timestamp__301639476
+  };
+actor {
+  stable achievements :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<AchievementEntry__534592415>>;
+      var size : Nat__490723111
+    };
+  stable activities :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<ActivityEntry__497453047>>;
+      var size : Nat__490723111
+    };
+  stable activityCounter : {var value : Nat};
+  stable claudeApiKey : {var value : Text};
+  stable foodCounter : {var value : Nat};
+  stable foods :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<FoodEntry__987249234>>;
+      var size : Nat__490723111
+    };
+  stable journalCounter : {var value : Nat};
+  stable journals :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<JournalEntry__526826330>>;
+      var size : Nat__490723111
+    };
+  stable machineCounter : {var value : Nat};
+  stable machines :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<MachineWeightEntry__152352330>>;
+      var size : Nat__490723111
+    };
+  stable mealPlanCounter : {var value : Nat};
+  stable mealPlans :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<MealPlanEntry__122165039>>;
+      var size : Nat__490723111
+    };
+  stable nutritionChecklists :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        Map__605269027<DateStr__328324513,
+                                        NutritionChecklist__459901640>>;
+      var size : Nat__490723111
+    };
+  stable nutritionCounter : {var value : Nat};
+  stable periodCounter : {var value : Nat};
+  stable periods :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<PeriodEntry__648287831>>;
+      var size : Nat__490723111
+    };
+  stable photoCounter : {var value : Nat};
+  stable photos :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<PhotoEntry__975283055>>;
+      var size : Nat__490723111
+    };
+  stable profiles :
+    {
+      var root : Node__46230540<UserId__158757552, Profile__901378260>;
+      var size : Nat__490723111
+    };
+  stable sleepCounter : {var value : Nat};
+  stable sleeps :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<SleepEntry__454993585>>;
+      var size : Nat__490723111
+    };
+  stable streaks :
+    {
+      var root :
+        Node__46230540<UserId__158757552, Set__532252804<DateStr__328324513>>;
+      var size : Nat__490723111
+    };
+  stable waterCounter : {var value : Nat};
+  stable waters :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<WaterEntry__1022543157>>;
+      var size : Nat__490723111
+    };
+  stable weightCounter : {var value : Nat};
+  stable weights :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<WeightEntry__250803913>>;
+      var size : Nat__490723111
+    };
+  stable workoutCounter : {var value : Nat};
+  stable workoutPlanCounter : {var value : Nat};
+  stable workoutPlans :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<WorkoutPlan__942692374>>;
+      var size : Nat__490723111
+    };
+  stable workouts :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<WorkoutEntry__954223968>>;
+      var size : Nat__490723111
+    }
+};
